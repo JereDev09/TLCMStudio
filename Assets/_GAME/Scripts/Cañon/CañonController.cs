@@ -100,6 +100,11 @@ public class CañonController : MonoBehaviour
         }
     }
 
+    private void Start()
+    {
+        GameManager.instance.ResetRun();
+    }
+
     public void StartGame()
     {
         float speed = Mathf.Lerp(_maxVelocityCañon, _minVelocityCañon, Mathf.Abs(_potenciaDisparo));

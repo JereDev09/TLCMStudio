@@ -10,14 +10,20 @@ public class PlayerHUDController : MonoBehaviour
     [SerializeField] private string _metrosName;
     [SerializeField] private TMP_Text _velocidadMovimiento;
     [SerializeField] private string _velocidadaName;
+    [SerializeField] private TMP_Text _cargas;
+    [SerializeField] private TMP_Text _combo;
 
     private void OnEnable()
     {
         CañonController.OnCañonDisparado += MostrarUI;
+        GameManager.OnComboChanged += ActualizarCombo;
+        DinamitaController.OnCargasChanged += ActualizarCargas;
     }
     private void OnDisable()
     {
         CañonController.OnCañonDisparado -= MostrarUI;
+        GameManager.OnComboChanged -= ActualizarCombo;
+        DinamitaController.OnCargasChanged -= ActualizarCargas;
     }
 
     private void MostrarUI(Vector2 vector, float arg2)
@@ -32,4 +38,7 @@ public class PlayerHUDController : MonoBehaviour
         _metrosRecorridos.text = _metrosName + (int)GameManager.instance.MetrosAvanzados;
         _velocidadMovimiento.text = _velocidadaName + (int)GameManager.instance.WorldSpeed;
     }
+
+    private void ActualizarCombo(int combo) => _combo.text = combo > 1 ? "x" + combo : "";
+    private void ActualizarCargas(int actuales, int max) => _cargas.text = "Dinamita " + actuales + "/" + max;
 }

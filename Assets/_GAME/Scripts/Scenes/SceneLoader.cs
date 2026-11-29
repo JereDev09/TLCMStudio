@@ -17,7 +17,8 @@ public static class SceneLoader
             if (SceneManager.GetSceneAt(i).name != EscenaMantener) SceneManager.UnloadSceneAsync(SceneManager.GetSceneAt(i));
         }
 
-        SceneManager.LoadSceneAsync(sceneName,LoadSceneMode.Additive);
+        AsyncOperation op = SceneManager.LoadSceneAsync(sceneName, LoadSceneMode.Additive);
+        op.completed += _ => SceneManager.SetActiveScene(SceneManager.GetSceneByName(sceneName));
     }
 
     public static void LoadSceneWithTransition(string sceneName)

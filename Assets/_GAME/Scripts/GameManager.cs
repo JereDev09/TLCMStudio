@@ -11,11 +11,13 @@ public class GameManager : MonoBehaviour
     private float _worldSpeed;
     private float _metrosAvanzados;
     private int _combo;
+    private int _comboMax;
 
     public static event Action OnGameStart;
     public static event Action OnGameEnd;
     public static event Action<int> OnComboChanged;
     public bool GameEnded;
+    private bool _enPartida;
 
     public void Awake()
     {
@@ -29,21 +31,32 @@ public class GameManager : MonoBehaviour
         DontDestroyOnLoad(gameObject);
     }
 
-    public void StartGame()
-    {
-        OnGameStart?.Invoke();
-        GameEnded = false;
-    }
-
-    private void Start()
+    public void ResetRun()
     {
         _worldSpeed = _intialWorldSpeed;
         _metrosAvanzados = _intialMetrosAvanzados;
         _combo = 0;
+        _comboMax = 0;
+        GameEnded = false;
+        _enPartida = false;
+    }
+
+    public void StartGame()
+    {
+        GameEnded = false;
+        _enPartida = true;
+        OnGameStart?.Invoke();
+    }
+
+    private void Start()
+    {
+        ResetRun();
     }
 
     private void Update()
     {
+        if (!_enPartida) return;
+
         _metrosAvanzados += WorldSpeed * Time.deltaTime;
 
         CheckGameEnd();
@@ -51,18 +64,18 @@ public class GameManager : MonoBehaviour
 
     private void CheckGameEnd()
     {
-        if (_worldSpeed <= 0 && !GameEnded)
-        {
-            GameEnded = true;
-            _worldSpeed = 0;
+        if (_worldSpeed > 0f) return;
 
-            OnGameEnd?.Invoke();
-        }
+        _enPartida = false;
+        GameEnded = true;
+        _worldSpeed = 0;
+        OnGameEnd?.Invoke();
     }
 
     public void AddOneCombo()
     {
         _combo += 1;
+        _comboMax = Mathf.Max(_comboMax, _combo);
         OnComboChanged?.Invoke(_combo);
         Debug.Log("combo " + _combo + "!");
     }
@@ -81,7 +94,7 @@ public class GameManager : MonoBehaviour
 
     public void AddWorldSpeed(float value)
     {
-        if (GameEnded) return;
+        if (!_enPartida) return;
 
         _worldSpeed += value;
     }
@@ -89,4 +102,6 @@ public class GameManager : MonoBehaviour
     public float MetrosAvanzados => _metrosAvanzados;
     public float WorldSpeed => _worldSpeed;
     public int Combo => _combo;
+    public int ComboMax => _comboMax;
+    public bool EnPartida => _enPartida;
 }
