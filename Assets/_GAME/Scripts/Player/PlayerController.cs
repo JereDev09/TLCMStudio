@@ -16,6 +16,8 @@ public class PlayerController : MonoBehaviour
 
     private float lastValidYVelocity;
 
+    private float _finEmbestida;
+
     private void OnEnable()
     {
         GameManager.OnGameEnd += GameEnd;
@@ -110,6 +112,11 @@ public class PlayerController : MonoBehaviour
 
     public float velocityY => rb.linearVelocityY;
     public float LastVelocityY => lastValidYVelocity;
+    public bool Embistiendo => Time.time < _finEmbestida;
+    public void IniciarEmbestida(float duracion) => _finEmbestida = Time.time + duracion;
+
+    public DinamitaData dinamitaData => playerData.dinamitaData;
+
     public PlayerHitData playerHitData => playerData.playerOnHitData;
 
     public Transform PlayerTransform => playerTransform;

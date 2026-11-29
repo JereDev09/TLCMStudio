@@ -9,6 +9,7 @@ public class MainMenuController : MonoBehaviour
 
     public void SalirJuego()
     {
+        Debug.Log("CerrandoJuego");
         Application.Quit();
     }
 }

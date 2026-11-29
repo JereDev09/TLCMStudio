@@ -56,7 +56,7 @@ public class PlayerDataSO : ScriptableObject
     [Header("configuracion de cambio de velocidad")]
     public PlayerHitData playerOnHitData;
 
-    //[Header("configuracion de rebote")]
-    //public PlayerBounceData playerBounceData;
+    [Header("Dinamita")]
+    public DinamitaData dinamitaData;
 
 }

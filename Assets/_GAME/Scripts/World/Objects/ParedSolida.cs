@@ -4,8 +4,14 @@ public class ParedSolida : MonoBehaviour, IImpactable, IRompible
 {
     public void OnImpact(PlayerController controller)
     {
-        controller.AplicarHit(controller.playerHitData.hitOnParedSolida);
+        if (controller.Embistiendo)
+        {
+            Romper();
 
+            return;
+        }
+
+        controller.AplicarHit(controller.playerHitData.hitOnParedSolida);
         Romper();
     }
 
