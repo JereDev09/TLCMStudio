@@ -35,7 +35,7 @@ public class PlayerHUDController : MonoBehaviour
 
     private void Update()
     {
-        _metrosRecorridos.text = _metrosName + (int)GameManager.instance.MetrosAvanzados;
+        _metrosRecorridos.text = _metrosName + (int)GameManager.instance.MetrosAvanzados + "| test TimeScale:" + Time.timeScale;
         _velocidadMovimiento.text = _velocidadaName + (int)GameManager.instance.WorldSpeed;
     }
 

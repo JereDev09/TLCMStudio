@@ -58,6 +58,8 @@ public class PlayerController : MonoBehaviour
         {
             Debug.Log("chocoConGround");
 
+            GameEvents.GolpeDuro(transform.position);
+
             AplicarHit(playerData.playerOnHitData.hitOnGround);
 
             GameManager.instance.RestartCombo();

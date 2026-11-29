@@ -10,6 +10,10 @@ public class ParedSolida : MonoBehaviour, IImpactable, IRompible
 
             return;
         }
+        else
+        {
+            GameEvents.GolpeDuro(transform.position);
+        }
 
         controller.AplicarHit(controller.playerHitData.hitOnParedSolida);
         Romper();
@@ -17,6 +21,8 @@ public class ParedSolida : MonoBehaviour, IImpactable, IRompible
 
     public void Romper()
     {
+        GameEvents.Rotura(transform.position, TipoRotura.Pared);
+
         Destroy(gameObject);
     }
 }

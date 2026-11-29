@@ -6,6 +6,10 @@ public class Balcon : MonoBehaviour, IImpactable
     {
         bool aplicoHit = controller.AplicarHit(controller.playerHitData.hitOnBalcon);
 
-        if (aplicoHit) GameManager.instance.AddOneCombo();
+        if (aplicoHit)
+        {
+            GameManager.instance.AddOneCombo();
+            GameEvents.Rebote(transform.position);
+        }
     }
 }

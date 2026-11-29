@@ -129,6 +129,8 @@ public class DinamitaController : MonoBehaviour
     {
         GameManager.instance.AddWorldSpeed(D.impulsoRadial);
 
+        GameEvents.Dinamita(transform.position);
+
         Explotar(transform.position, D.radio, false);
 
         _player.IniciarEmbestida(D.duracionEmbestida);
@@ -139,6 +141,7 @@ public class DinamitaController : MonoBehaviour
         Vector2 pos = transform.position;
 
         GameManager.instance.AddWorldSpeed(D.fuerzaHorizontal * dir.x);
+        GameEvents.Dinamita(transform.position);
 
         float verticalSpeed = _player.velocityY;
 

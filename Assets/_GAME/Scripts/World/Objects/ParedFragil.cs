@@ -11,6 +11,8 @@ public class ParedFragil : MonoBehaviour, IImpactable, IRompible
     {
         GameManager.instance.AddOneCombo();
 
+        GameEvents.Rotura(transform.position, TipoRotura.Vidrio);
+
         Destroy(gameObject);
     }
 }

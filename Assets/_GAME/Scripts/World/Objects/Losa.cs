@@ -21,6 +21,8 @@ public class Losa : MonoBehaviour, IImpactable , IRompible
     {
         GameManager.instance.AddOneCombo();
 
+        GameEvents.Rotura(transform.position, TipoRotura.Losa);
+
         Destroy(gameObject);
     }
 }

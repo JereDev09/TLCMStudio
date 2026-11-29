@@ -4,6 +4,11 @@ public class Trampolin : MonoBehaviour, IImpactable
 {
     public void OnImpact(PlayerController controller)
     {
-        controller.AplicarHit(controller.playerHitData.hitOnTrampolin);
+        bool aplicoHit = controller.AplicarHit(controller.playerHitData.hitOnTrampolin);
+        
+        if (aplicoHit)
+        {
+            GameEvents.Rebote(transform.position);
+        }
     }
 }
