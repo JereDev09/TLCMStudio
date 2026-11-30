@@ -53,6 +53,8 @@ public class BounceStructure
 [CreateAssetMenu(fileName = "PlayerDataSO", menuName = "Scriptable Objects/PlayerDataSO")]
 public class PlayerDataSO : ScriptableObject
 {
+    public float velocidadRompeLosa = 25f;
+
     [Header("configuracion de cambio de velocidad")]
     public PlayerHitData playerOnHitData;
 

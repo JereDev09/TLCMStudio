@@ -151,5 +151,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 32d2b8fb5c0315f4ba9a42fac7bbce35, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Losa
-  _resistencia: 25
+  _multiplicador: 1
   _conservacion: 0.8

@@ -72,7 +72,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 190
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -216,7 +216,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: partes del cuerpo_4
+      name: Muerto
       rect:
         serializedVersion: 2
         x: 947
@@ -3234,11 +3234,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
+      Muerto: 5606458747692892125
       partes del cuerpo_0: 5651000664430815858
       partes del cuerpo_1: -6827901482305961581
       partes del cuerpo_2: -5106433464485182905
       partes del cuerpo_3: -4267098902657661238
-      partes del cuerpo_4: 5606458747692892125
       partes del cuerpo_5: 4440253222229789898
       partes del cuerpo_6: -9091061174141775539
       partes del cuerpo_7: -6666933167829672201

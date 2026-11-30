@@ -118,6 +118,7 @@ public class PlayerController : MonoBehaviour
     public void IniciarEmbestida(float duracion) => _finEmbestida = Time.time + duracion;
 
     public DinamitaData dinamitaData => playerData.dinamitaData;
+    public float VelocidadRompeLosa => playerData.velocidadRompeLosa;
 
     public PlayerHitData playerHitData => playerData.playerOnHitData;
 
