@@ -341,13 +341,13 @@ AnimatorState:
   m_Mirror: 0
   m_SpeedParameterActive: 1
   m_MirrorParameterActive: 0
-  m_CycleOffsetParameterActive: 0
+  m_CycleOffsetParameterActive: 1
   m_TimeParameterActive: 0
   m_Motion: {fileID: 7400000, guid: 4c299d0b9c69e5942a1b0f33d331ec77, type: 2}
   m_Tag: 
   m_SpeedParameter: VelGiro
   m_MirrorParameter: 
-  m_CycleOffsetParameter: 
+  m_CycleOffsetParameter: OffsetGiro
   m_TimeParameter: 
 --- !u!1101 &4459544297273995104
 AnimatorStateTransition:

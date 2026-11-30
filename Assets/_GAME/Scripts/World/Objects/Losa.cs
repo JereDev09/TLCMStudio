@@ -2,17 +2,19 @@ using UnityEngine;
 
 public class Losa : MonoBehaviour, IImpactable , IRompible
 {
-    [SerializeField] private float _multiplicador = 25f;
+    [Tooltip("1 = resistencia normal. Mas alto = mas dura (multiplica la velocidad de rotura del PlayerData)")]
+    [SerializeField] private float _multiplicador = 1f;
     [SerializeField] private float _conservacion = 0.8f;
 
     public void OnImpact(PlayerController controller)
     {
-        float velocityY = Mathf.Abs(controller.LastVelocityY);
+        float velocidadImpacto = Mathf.Abs(controller.LastVelocityY);
+        float velocidadNecesaria = controller.VelocidadRompeLosa * _multiplicador;
 
-        if (velocityY > controller.VelocidadRompeLosa * _multiplicador)
+        if (velocidadImpacto > velocidadNecesaria)
         {
+            // la atraviesa perdiendo un poco de velocidad
             controller.SetNewVelocity(controller.LastVelocityY * _conservacion);
-
             Romper();
         }
     }

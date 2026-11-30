@@ -39,6 +39,21 @@ public class PlayerHUDController : MonoBehaviour
         _velocidadMovimiento.text = _velocidadaName + (int)GameManager.instance.WorldSpeed;
     }
 
-    private void ActualizarCombo(int combo) => _combo.text = combo > 1 ? "x" + combo : "";
-    private void ActualizarCargas(int actuales, int max) => _cargas.text = "Dinamita " + actuales + "/" + max;
+    private void ActualizarCombo(int combo)
+    {
+        // un combo de 1 no se muestra
+        if (combo > 1)
+        {
+            _combo.text = "x" + combo;
+        }
+        else
+        {
+            _combo.text = "";
+        }
+    }
+
+    private void ActualizarCargas(int actuales, int maximo)
+    {
+        _cargas.text = "Dinamita " + actuales + "/" + maximo;
+    }
 }

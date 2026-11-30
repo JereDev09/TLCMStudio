@@ -28,3 +28,10 @@ public enum TipoRebote
     Fijo, // pone una velocidad Y concreta
     Conservativo // devuelve un porcentaje de la velocidad con la que llegaste
 }
+
+public enum TipoRotura 
+{
+    Vidrio,
+    Pared,
+    Losa 
+}

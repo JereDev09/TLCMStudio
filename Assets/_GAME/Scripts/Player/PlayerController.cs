@@ -111,11 +111,15 @@ public class PlayerController : MonoBehaviour
 
         rb.linearVelocity = new Vector2(0, velocity);
     }
+    public void IniciarEmbestida(float duracion)
+    {
+        // la embestida dura hasta este momento
+        _finEmbestida = Time.time + duracion;
+    }
 
     public float velocityY => rb.linearVelocityY;
     public float LastVelocityY => lastValidYVelocity;
     public bool Embistiendo => Time.time < _finEmbestida;
-    public void IniciarEmbestida(float duracion) => _finEmbestida = Time.time + duracion;
 
     public DinamitaData dinamitaData => playerData.dinamitaData;
     public float VelocidadRompeLosa => playerData.velocidadRompeLosa;

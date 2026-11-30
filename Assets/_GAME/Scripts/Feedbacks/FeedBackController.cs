@@ -3,47 +3,56 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-public enum TipoRotura { Vidrio, Pared, Losa }
-
 public static class GameEvents
 {
-    public static event Action<Vector3> OnRebote;              // balcón, trampolín
-    public static event Action<Vector3, TipoRotura> OnRotura;  // cualquier cosa rota
+    public static event Action<Vector3> OnRebote;              // balcon, trampolin
+    public static event Action<Vector3, TipoRotura> OnRotura;  // cualquier cosa que se rompe
     public static event Action<Vector3> OnDinamita;
-    public static event Action<Vector3> OnGolpeDuro;           // suelo, pared sólida sin embestida
+    public static event Action<Vector3> OnGolpeDuro;           // suelo, pared solida sin embestida
 
-    public static void Rebote(Vector3 p) => OnRebote?.Invoke(p);
-    public static void Rotura(Vector3 p, TipoRotura t) => OnRotura?.Invoke(p, t);
-    
-    public static void Dinamita(Vector3 p) => OnDinamita?.Invoke(p);
-    public static void GolpeDuro(Vector3 p) => OnGolpeDuro?.Invoke(p);
+    // los eventos solo se pueden invocar desde dentro de esta clase,
+    // por eso los demas scripts llaman a estos metodos
+    public static void Rebote(Vector3 posicion)
+    {
+        OnRebote?.Invoke(posicion);
+    }
+
+    public static void Rotura(Vector3 posicion, TipoRotura tipo)
+    {
+        OnRotura?.Invoke(posicion, tipo);
+    }
+
+    public static void Dinamita(Vector3 posicion)
+    {
+        OnDinamita?.Invoke(posicion);
+    }
+
+    public static void GolpeDuro(Vector3 posicion)
+    {
+        OnGolpeDuro?.Invoke(posicion);
+    }
 }
 
 public class FeedBackController : MonoBehaviour
 {
-    [SerializeField] private MMF_Player _rebote, _dinamita, _golpeDuro;
-    [SerializeField] private MMF_Player _roturaVidrio, _roturaPared, _roturaLosa;
-    
+    [Header("Feedbacks")]
+    [SerializeField] private MMF_Player _rebote;
+    [SerializeField] private MMF_Player _dinamita;
+    [SerializeField] private MMF_Player _golpeDuro;
+    [SerializeField] private MMF_Player _roturaVidrio;
+    [SerializeField] private MMF_Player _roturaPared;
+    [SerializeField] private MMF_Player _roturaLosa;
+
     [Header("Hitstop")]
     [SerializeField] private float _hitstopDinamita = 0.06f;
     [SerializeField] private float _hitstopGolpeDuro = 0.08f;
     [SerializeField] private float _hitstopPared = 0.03f;
+    [Tooltip("tiempo minimo entre un hitstop y el siguiente")]
     [SerializeField] private float _separacionMinima = 0.25f;
 
-    private float _hitstopPedido;
-    private float _proximoPermitido;
-
-    private void PedirHitstop(float duracion) => _hitstopPedido = Mathf.Max(_hitstopPedido, duracion);
-
-    private Coroutine _hitstop;
-
-    private IEnumerator HitstopRutina(float duracion)
-    {
-        Time.timeScale = 0f;
-        yield return new WaitForSecondsRealtime(duracion);
-        Time.timeScale = 1f;
-        _hitstop = null;
-    }
+    private float _hitstopPedido;          // la pausa mas larga que se pidio en este frame
+    private float _proximoHitstopPermitido;
+    private Coroutine _hitstopActual;
 
     private void OnEnable()
     {
@@ -60,48 +69,85 @@ public class FeedBackController : MonoBehaviour
         GameEvents.OnDinamita -= Dinamita;
         GameEvents.OnGolpeDuro -= GolpeDuro;
 
+        // si la escena se descarga a mitad de un hitstop, el juego no se queda congelado
         Time.timeScale = 1f;
     }
+
+    // ---------------- EVENTOS ----------------
+
+    private void Rebote(Vector3 posicion)
+    {
+        _rebote.PlayFeedbacks(posicion);
+    }
+
+    private void Dinamita(Vector3 posicion)
+    {
+        _dinamita.PlayFeedbacks(posicion);
+        PedirHitstop(_hitstopDinamita);
+    }
+
+    private void GolpeDuro(Vector3 posicion)
+    {
+        _golpeDuro.PlayFeedbacks(posicion);
+        PedirHitstop(_hitstopGolpeDuro);
+    }
+
+    private void Rotura(Vector3 posicion, TipoRotura tipo)
+    {
+        switch (tipo)
+        {
+            case TipoRotura.Vidrio:
+                _roturaVidrio.PlayFeedbacks(posicion);
+                break;
+
+            case TipoRotura.Pared:
+                _roturaPared.PlayFeedbacks(posicion);
+                PedirHitstop(_hitstopPared);   // solo la pared solida pide pausa
+                break;
+
+            case TipoRotura.Losa:
+                _roturaLosa.PlayFeedbacks(posicion);
+                break;
+        }
+    }
+
+    // ---------------- HITSTOP ----------------
+
+    private void PedirHitstop(float duracion)
+    {
+        // si en el mismo frame se piden varias pausas, nos quedamos con la mas larga
+        if (duracion > _hitstopPedido)
+        {
+            _hitstopPedido = duracion;
+        }
+    }
+
+    // al final del frame, se hace un solo hitstop con la pausa mas larga que se pidio
     private void LateUpdate()
     {
         if (_hitstopPedido <= 0f) return;
 
-        if (_hitstop == null && Time.unscaledTime >= _proximoPermitido)
+        bool hayHitstopActivo = _hitstopActual != null;
+        bool pasoSuficienteTiempo = Time.unscaledTime >= _proximoHitstopPermitido;
+
+        if (!hayHitstopActivo && pasoSuficienteTiempo)
         {
-            _hitstop = StartCoroutine(HitstopRutina(_hitstopPedido));
-            _proximoPermitido = Time.unscaledTime + _hitstopPedido + _separacionMinima;
+            _hitstopActual = StartCoroutine(HacerHitstop(_hitstopPedido));
+            _proximoHitstopPermitido = Time.unscaledTime + _hitstopPedido + _separacionMinima;
         }
+
+        // limpiamos el pedido para el siguiente frame
         _hitstopPedido = 0f;
     }
 
-    private void GolpeDuro(Vector3 vector)
+    private IEnumerator HacerHitstop(float duracion)
     {
-        _golpeDuro.PlayFeedbacks(vector);
-        PedirHitstop(_hitstopGolpeDuro);
-    }
+        Time.timeScale = 0f;
 
-    private void Dinamita(Vector3 vector)
-    {
-        _dinamita.PlayFeedbacks(vector);
-        PedirHitstop(_hitstopDinamita);
-    }
+        // Realtime porque con timeScale en 0 el tiempo normal no avanza
+        yield return new WaitForSecondsRealtime(duracion);
 
-    private void Rebote(Vector3 vector)
-    {
-        _rebote.PlayFeedbacks(vector);
-    }
-    private void Rotura(Vector3 vector, TipoRotura tipo)
-    {
-        MMF_Player player = tipo switch
-        {
-            TipoRotura.Vidrio => _roturaVidrio,
-            TipoRotura.Pared => _roturaPared,
-            _                   => _roturaLosa,
-        };
-
-        player.PlayFeedbacks(vector);
-
-        if (tipo == TipoRotura.Pared)        // solo la pared sólida pide pausa
-            PedirHitstop(_hitstopPared);
+        Time.timeScale = 1f;
+        _hitstopActual = null;
     }
 }
