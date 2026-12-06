@@ -1,6 +1,7 @@
-using System;
+using MoreMountains.Feedbacks;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class PlayerHUDController : MonoBehaviour
 {
@@ -10,7 +11,13 @@ public class PlayerHUDController : MonoBehaviour
     [SerializeField] private string _metrosName;
     [SerializeField] private TMP_Text _velocidadMovimiento;
     [SerializeField] private string _velocidadaName;
-    [SerializeField] private TMP_Text _cargas;
+    [Header("Dinamita")]
+    [SerializeField] private Image[] _iconosDinamita;
+    [SerializeField] private Sprite _dinamitaLlena;    // dinamitacolor
+    [SerializeField] private Sprite _dinamitaVacia;    // dinamitagris
+    [SerializeField] private MMF_Player[] _feedbacksIconos;   // uno por icono, en el mismo orden
+
+    private int _cargasAnteriores = -1;
     [SerializeField] private TMP_Text _combo;
 
     private void OnEnable()
@@ -54,6 +61,37 @@ public class PlayerHUDController : MonoBehaviour
 
     private void ActualizarCargas(int actuales, int maximo)
     {
-        _cargas.text = "Dinamita " + actuales + "/" + maximo;
+        for (int i = 0; i < _iconosDinamita.Length; i++)
+        {
+            // las primeras "actuales" se ven a color, el resto en gris
+            if (i < actuales)
+            {
+                _iconosDinamita[i].sprite = _dinamitaLlena;
+            }
+            else
+            {
+                _iconosDinamita[i].sprite = _dinamitaVacia;
+            }
+        }
+
+        AnimarIconoCambiado(actuales);
+        _cargasAnteriores = actuales;
+    }
+
+    private void AnimarIconoCambiado(int actuales)
+    {
+        // la primera vez solo se pintan los iconos, sin animacion
+        if (_cargasAnteriores < 0) return;
+
+        if (actuales < _cargasAnteriores)
+        {
+            // se gasto una carga: rebota el icono que se acaba de apagar
+            _feedbacksIconos[actuales].PlayFeedbacks();
+        }
+        else if (actuales > _cargasAnteriores)
+        {
+            // se recargo una: rebota el icono que se acaba de encender
+            _feedbacksIconos[actuales - 1].PlayFeedbacks();
+        }
     }
 }
