@@ -32,6 +32,12 @@ public class DinamitaController : MonoBehaviour
     [SerializeField] private PlayerController _player;
     [SerializeField] private Transform _flecha;
 
+    [Header("Sonido")]
+    [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioClip _sonidoApuntar;
+
+    private bool _flechaVisible;
+
     // (cargas actuales, cargas maximas) para el HUD
     public static event Action<int, int> OnCargasChanged;
 
@@ -144,6 +150,14 @@ public class DinamitaController : MonoBehaviour
             float angulo = Mathf.Atan2(direccion.y, direccion.x) * Mathf.Rad2Deg;
             _flecha.rotation = Quaternion.Euler(0f, 0f, angulo);
         }
+
+        // solo suena en el momento en que aparece la flecha
+        if (mostrarFlecha && !_flechaVisible)
+        {
+            _audioSource.PlayOneShot(_sonidoApuntar);
+        }
+
+        _flechaVisible = mostrarFlecha;
     }
 
     /// <summary>
