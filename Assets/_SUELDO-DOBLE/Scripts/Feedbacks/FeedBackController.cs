@@ -42,6 +42,13 @@ public class FeedBackController : MonoBehaviour
     [SerializeField] private BaseFeedback _roturaPared;
     [SerializeField] private BaseFeedback _roturaLosa;
 
+    [Header("Particulas")]
+    [SerializeField] private GameObject _particulasDinamita;
+    [SerializeField] private GameObject _particulasVidrio;
+    [SerializeField] private GameObject _particulasRebote;
+    [Tooltip("segundos hasta que se borran las particulas creadas")]
+    [SerializeField] private float _duracionParticulas = 2f;
+
     [Header("Hitstop")]
     [SerializeField] private float _hitstopDinamita = 0.06f;
     [SerializeField] private float _hitstopGolpeDuro = 0.08f;
@@ -77,11 +84,13 @@ public class FeedBackController : MonoBehaviour
     private void Rebote(Vector3 posicion)
     {
         _rebote.PlayEffect(posicion);
+        CrearParticulas(_particulasRebote, posicion);
     }
 
     private void Dinamita(Vector3 posicion)
     {
         _dinamita.PlayEffect(posicion);
+        CrearParticulas(_particulasDinamita, posicion);
         PedirHitstop(_hitstopDinamita);
     }
 
@@ -91,12 +100,24 @@ public class FeedBackController : MonoBehaviour
         PedirHitstop(_hitstopGolpeDuro);
     }
 
+    private void CrearParticulas(GameObject prefab, Vector3 posicion)
+    {
+        if (prefab == null) return;
+
+        // usamos la rotacion del prefab por si las particulas salen en una direccion concreta
+        GameObject particulas = Instantiate(prefab, posicion, prefab.transform.rotation);
+
+        // se borran solas despues de un rato para no acumular objetos
+        Destroy(particulas, _duracionParticulas);
+    }
+
     private void Rotura(Vector3 posicion, TipoRotura tipo)
     {
         switch (tipo)
         {
             case TipoRotura.Vidrio:
                 _roturaVidrio.PlayEffect(posicion);
+                CrearParticulas(_particulasVidrio, posicion);
                 break;
 
             case TipoRotura.Pared:

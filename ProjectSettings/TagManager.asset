@@ -48,6 +48,9 @@ TagManager:
   - name: GameObjects
     uniqueID: 477111217
     locked: 0
+  - name: Particles
+    uniqueID: 3995531207
+    locked: 0
   - name: Icons
     uniqueID: 2959671855
     locked: 0

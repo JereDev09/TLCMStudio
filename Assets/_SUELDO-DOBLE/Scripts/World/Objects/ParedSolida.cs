@@ -3,6 +3,10 @@ using UnityEngine;
 public class ParedSolida : MonoBehaviour, IImpactable, IRompible
 {
     [SerializeField] private HitDataSO hitData;
+    [Header("Rotura")]
+    [SerializeField] private SpriteRenderer _sprite;
+    [SerializeField] private Sprite _spriteDestruida;
+    [SerializeField] private Collider2D _collider;
 
     public void OnImpact(PlayerController controller)
     {
@@ -23,6 +27,8 @@ public class ParedSolida : MonoBehaviour, IImpactable, IRompible
     {
         GameEvents.Rotura(transform.position, TipoRotura.Pared);
 
-        Destroy(gameObject);
+        // en vez de desaparecer, queda la pared rota de fondo
+        _sprite.sprite = _spriteDestruida;
+        _collider.enabled = false;
     }
 }
